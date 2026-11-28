@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para mi niña, con todo mi amor</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--marfil:#fffaf3;--blanco:#fff;--tinta:#4a2c4f;--tinta2:#7a5a80;--rosa:#ff5fa2;--rosa2:#ffc2dc;--lila:#b79cff;--lila2:#e8dcff;--azul:#9fd3ff;--azul2:#dff0ff;--oro:#d9a93f;--oro2:#f6dc9a;--grad:linear-gradient(135deg,#ff5fa2,#b79cff 55%,#9fd3ff);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;overflow-x:hidden;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box;margin:0}
+body{background:linear-gradient(180deg,#fffaf3,#fff 30%,#fff7fb 60%,#f6f1ff);background-attachment:fixed;color:var(--tinta);font-family:"Cormorant Garamond",Georgia,serif;font-size:1.2rem;line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:500;color:var(--tinta)}
+.script{font-family:"Great Vibes","Brush Script MT",cursive;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding:0 .15em}
+section{position:relative;padding:5rem 1.2rem;max-width:960px;margin:auto;text-align:center}
+section h2{font-size:clamp(1.9rem,6vw,2.8rem);margin-bottom:.3rem}
+section h2:after{content:"";display:block;width:90px;height:3px;border-radius:3px;background:var(--grad);margin:.6rem auto 0}
+.sub{color:var(--tinta2);font-style:italic;margin:.8rem 0 2rem}
+.orn{color:var(--oro);letter-spacing:.6em;margin:.4rem 0 1.4rem}
+button{font-family:inherit}
+.btn{min-height:52px;max-width:100%;background:var(--grad);color:#fff;border:0;padding:.9rem 2.2rem;border-radius:3rem;font-size:1.25rem;font-weight:600;cursor:pointer;box-shadow:0 8px 24px #ff5fa255;animation:brillo 2.6s infinite}
+.btn:hover{filter:brightness(1.06);transform:translateY(-2px)}
+@keyframes brillo{50%{box-shadow:0 8px 34px #b79cffaa,0 0 0 8px #ffc2dc55}}
+#inicio{max-width:none;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 15% 20%,#ffd6e8 0,#fff0 40%),radial-gradient(circle at 85% 25%,#dff0ff 0,#fff0 40%),radial-gradient(circle at 50% 95%,#e8dcff 0,#fff0 50%),var(--marfil);overflow:hidden}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero{position:relative;z-index:2;padding:1rem}
+.hero .script{font-size:clamp(3.4rem,14vw,7.5rem);line-height:1.1;filter:drop-shadow(0 4px 16px #ff5fa244)}
+.hero p.l{font-size:clamp(1.2rem,4vw,1.7rem);font-style:italic;color:var(--tinta2);max-width:32ch;margin:0 auto 1rem}
+#cuenta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;max-width:380px;margin:1.4rem auto 2rem}
+#cuenta div{padding:.6rem .2rem;border-radius:18px;background:#ffffffcc;box-shadow:0 8px 24px #b79cff33,inset 0 0 0 1px #fff;border:1px solid var(--lila2)}
+#cuenta b{display:block;font-family:"Playfair Display",serif;font-size:1.8rem;color:var(--rosa);font-weight:500}
+#cuenta small{font-size:.95rem;color:var(--tinta2)}
+#hoy{display:none;font-size:1.6rem;margin:1.2rem 0 2rem;color:var(--rosa)}
+.hoy #cuenta{display:none}.hoy #hoy{display:block}
+.heart{position:absolute;bottom:-40px;opacity:0;animation:sube linear infinite;z-index:1;pointer-events:none}
+@keyframes sube{10%{opacity:.75}100%{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+.car{position:relative;overflow:hidden;border-radius:26px;touch-action:pan-y}
+.track{display:flex;transition:transform .7s cubic-bezier(.65,0,.25,1)}
+.slide{min-width:100%;padding:.8rem}
+.arrow{position:absolute;top:calc(50% - 24px);z-index:3;width:48px;height:48px;border-radius:50%;border:0;background:#fffffff0;color:var(--rosa);font-size:1.5rem;cursor:pointer;box-shadow:0 4px 16px #b79cff55}
+.arrow.p{left:8px}.arrow.n{right:8px}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:1rem;flex-wrap:wrap}
+.dots{gap:2px}.dots i{width:11px;height:11px;border-radius:50%;background:var(--lila2);cursor:pointer;transition:.3s;background-clip:content-box;border:17px solid transparent;box-sizing:content-box;width:10px;height:10px;margin:-14px -6px}
+.dots i.a{background:var(--rosa);background-clip:content-box;transform:scale(1.4);box-shadow:0 0 10px #ff5fa288}
+.ph{position:relative;cursor:default;width:100%;aspect-ratio:4/3;border-radius:26px;background:linear-gradient(135deg,#ffe3ef,#e8dcff 55%,#dff0ff);background-size:cover;background-position:center;border:6px solid #fff;box-shadow:0 14px 40px #b79cff44,0 0 0 1px var(--lila2);display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--tinta2);overflow:hidden}
+.ph.tiene span{display:none}
+.ph span{font-size:1.05rem;padding:1rem}
+.ph span b{display:block;font-size:2.4rem;font-weight:400}
+.cap{margin-top:1rem;font-style:italic;font-size:1.35rem;color:var(--tinta)}
+.fig{width:min(360px,100%,calc(60svh*.75));margin:auto}
+.fig .ph{aspect-ratio:3/4;border-radius:28px}
+.card{width:100%;max-width:380px;height:320px;margin:0 auto;perspective:1100px;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
+.card>.inner{position:relative;width:100%;height:100%;transition:transform .9s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+.card.v>.inner{transform:rotateY(180deg)}
+.card:focus-visible{outline:3px solid var(--lila);outline-offset:4px;border-radius:26px}
+.card .c{position:absolute;top:0;left:0;width:100%;height:100%;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:26px;padding:1.5rem 1.4rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;text-align:center;overflow:hidden;overflow-wrap:anywhere;box-shadow:0 14px 40px #ff5fa233}
+.card .c p{font-size:1.15rem;line-height:1.4}
+.card .f{transform:rotateY(0deg)}
+.card .f{background:linear-gradient(160deg,#fff,#ffe3ef 60%,#e8dcff);border:1px solid var(--rosa2)}
+.card .f .n{font-family:"Great Vibes",cursive;font-size:4.4rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding:0 .2em}
+.card .f small{color:var(--tinta2)}
+.card .b{transform:rotateY(180deg);background:linear-gradient(160deg,#ffd0e5,#e8dcff 60%,#cfe9ff);color:var(--tinta)}
+.card .b h3{font-size:1.5rem;line-height:1.2;color:var(--tinta)}
+.papel{max-width:640px;margin:auto;background:linear-gradient(#fff,#fff7fb);color:var(--tinta);border-radius:22px;padding:0 1.6rem;max-height:0;overflow:hidden;opacity:0;transition:max-height 1.8s ease,opacity 1s,padding 1s;text-align:left;box-shadow:0 20px 60px #b79cff44;border:1px solid var(--rosa2)}
+.papel.abre{max-height:2400px;opacity:1;padding:2.2rem 1.6rem}
+.papel p{margin-bottom:1rem;font-size:1.25rem;opacity:0;transform:translateY(8px);transition:.9s}
+.papel.abre p{opacity:1;transform:none}
+.papel .script{font-size:2.3rem}
+.q{padding:3.2rem 1.6rem;border-radius:26px;background:linear-gradient(135deg,#ffe3ef,#e8dcff 55%,#dff0ff);border:1px solid #fff;box-shadow:0 14px 40px #b79cff33;min-height:230px;display:flex;align-items:center;justify-content:center}
+.q p{font-family:"Great Vibes",cursive;font-size:clamp(2.1rem,7vw,3.1rem);color:var(--tinta);line-height:1.25}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.1rem}
+.w{padding:1.6rem 1.2rem;border-radius:24px;background:#fff;border:1px solid var(--lila2);box-shadow:0 10px 30px #b79cff26;transition:transform .4s,box-shadow .4s}
+.w:nth-child(3n+1){background:linear-gradient(160deg,#fff,#ffeaf3)}
+.w:nth-child(3n+2){background:linear-gradient(160deg,#fff,#f1e9ff)}
+.w:nth-child(3n){background:linear-gradient(160deg,#fff,#e8f4ff)}
+.w:hover{transform:translateY(-6px);box-shadow:0 16px 40px #ff5fa244}
+.w .e{font-size:2rem}
+.w h3{font-size:1.3rem;margin:.3rem 0}
+.env{position:relative;width:min(88vw,340px);height:230px;margin:3rem auto 1rem;cursor:pointer;perspective:800px;filter:drop-shadow(0 16px 24px #b79cff55)}
+.env .cuerpo{position:absolute;inset:0;background:linear-gradient(160deg,#ffb3d3,#c9b3ff);border-radius:10px;z-index:3;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.env .tapa{position:absolute;left:0;right:0;top:0;height:125px;background:linear-gradient(#ff8fbd,#d3b8ff);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s;z-index:4}
+.env .sello{position:absolute;left:50%;top:92px;transform:translateX(-50%);z-index:5;font-size:2.2rem;transition:opacity .4s;filter:drop-shadow(0 0 10px #f6dc9a)}
+.env .nota{position:absolute;left:8%;right:8%;top:10px;height:210px;background:#fff;color:var(--tinta);border-radius:8px;z-index:2;padding:1rem;transition:transform 1.2s .5s;overflow:hidden;font-size:1rem;line-height:1.35}
+.env.o .tapa{transform:rotateX(180deg);z-index:1}
+.env.o .sello{opacity:0}
+.env.o .nota{transform:translateY(-190px);z-index:6;height:auto;min-height:210px;font-size:1.1rem;box-shadow:0 0 30px #ffc2dc}
+.env.o{margin-bottom:12rem}
+.nota .script{font-size:1.9rem;line-height:1}
+@media (max-width:480px){
+section{padding:3.4rem 1rem}
+body{font-size:1.15rem}
+.slide{padding:.5rem .3rem}
+.card{height:310px}
+.papel.abre{padding:1.6rem 1.2rem}
+.papel p{font-size:1.15rem}
+.q{padding:2.4rem 1.2rem;min-height:200px}
+.grid{grid-template-columns:1fr}
+.env{height:220px}
+.env.o .nota{font-size:1rem;transform:translateY(-200px)}
+.env.o{margin-bottom:14rem}
+.hero .script{font-size:clamp(3rem,15vw,4.6rem)}
+}
+#c-razones .slide{padding:1rem 30px 1.2rem}
+@media (min-width:700px){.slide{padding:1rem}#c-razones .slide{padding:1rem 56px 1.2rem}}
+footer{padding:3rem 1rem 5rem;color:var(--tinta2);font-style:italic;text-align:center}
+.rev{opacity:0;transform:translateY(24px);transition:1s}
+.rev.v{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<section id="inicio">
+  <canvas id="fx"></canvas>
+  <div class="hero">
+    <p class="l">Hoy celebramos a alguien increíblemente especial...</p>
+    <h1 class="script">¡Feliz cumpleaños, María!</h1>
+    <div class="orn">♥ ♥ ♥</div>
+    <div id="cuenta" aria-live="polite"></div>
+    <p id="hoy">✨ ¡Hoy es tu día, mi vida! Que cada instante sea tan hermoso como tú. ✨</p>
+    <button class="btn" id="entrar">Descubre tu sorpresa</button>
+  </div>
+</section>
+
+<section id="fotos"><h2>Mi galería favorita</h2><p class="sub">Imágenes de ti, la mejor parte de mis días</p><div class="car" id="c-fotos"></div></section>
+<section id="razones"><h2>10 cosas que amo de ti</h2><p class="sub">Toca cada carta para descubrirla</p><div class="car" id="c-razones"></div></section>
+<section id="carta"><h2>Una carta para ti</h2><p class="sub">Escrita con el corazón</p><button class="btn" id="abrir">Abrir la carta</button><div class="papel" id="papel" style="margin-top:2rem"></div></section>
+<section id="frases"><h2>Palabras para ti</h2><p class="sub">Lo que mi corazón te susurra</p><div class="car" id="c-frases"></div></section>
+<section id="deseos"><h2>Mis deseos para ti</h2><p class="sub">Para tu nuevo año de vida</p><div class="grid" id="deseos-g"></div></section>
+<section id="sorpresa"><h2>Una última sorpresa</h2><p class="sub">Toca el sobre para abrirlo</p><div class="env" id="env" role="button" tabindex="0" aria-label="Abrir el sobre"><div class="tapa"></div><div class="sello">💌</div><div class="nota" id="nota"></div><div class="cuerpo"></div></div></section>
+<footer><div class="script" style="font-size:2.4rem">Te amo, Mi Niña</div>Hecho con todo mi amor, solo para ti.</footer>
+
+<script>
+/* ============ EDITA AQUÍ TU CONTENIDO ============ */
+const CONFIG = {
+  mes: 12, dia: 4,               // 4 de diciembre
+  nombre: "Mi Niña",
+  // FOTOS (exactamente 3, formato vertical 3:4): se cargan desde la misma carpeta de este archivo con los nombres img1.jpg, img2.jpg e img3.jpg
+  fotos: [
+    {img:"img1.jpg", texto:"Tu sonrisa ilumina cualquier lugar"},
+    {img:"img2.jpg", texto:"Contigo, hasta lo simple es mágico"},
+    {img:"img3.jpg", texto:"Mi lugar favorito es a tu lado"}
+  ],
+
+  razones: [
+    ["Tu sonrisa","Es capaz de cambiarme el día entero con solo aparecer."],
+    ["Tus ojos","En ellos encuentro calma, ternura y un universo que quiero explorar siempre."],
+    ["Tu dulzura","Tratas al mundo con un cariño que lo hace mejor."],
+    ["Tu risa","Es mi sonido favorito, el que quisiera escuchar todos los días."],
+    ["Tu forma de ser","Auténtica, alegre y llena de luz propia."],
+    ["Tu belleza","La de afuera deslumbra, pero la de adentro enamora."],
+    ["Tus detalles","Esos gestos pequeños que hacen enormes los días."],
+    ["Tu fuerza","Admiro cómo persigues tus sueños con tanta valentía."],
+    ["Tus abrazos","Son el único hogar al que siempre quiero volver."],
+    ["Simplemente tú","Por ser quien eres, Mi Niña. No cambiaría nada de ti."]
+  ],
+  carta: [
+    "Mi Niña hermosa:",
+    "Hoy el mundo celebra el día en que llegaste a él, y yo no puedo dejar de agradecer que la vida me haya regalado la dicha de conocerte.",
+    "Contigo aprendí que el amor se esconde en lo pequeño: en una mirada, en una risa compartida, en un mensaje al despertar. Tú conviertes cualquier día cualquiera en un día especial.",
+    "Admiro tu corazón enorme, tu alegría y esa luz tuya que ilumina a todos los que te rodean. Eres hermosa de mil maneras, y yo me siento el más afortunado por poder quererte.",
+    "Que este nuevo año de vida te abrace con salud, con sueños cumplidos y con muchísimas razones para sonreír. Y que yo pueda estar a tu lado para celebrarlos todos.",
+    "Feliz cumpleaños, mi amor. Te quiero más de lo que las palabras alcanzan a decir.",
+    "__Con todo mi amor,__"
+  ],
+  firma: "Tu amor",
+  frases: [
+    "Mi futuro favorito es a tu lado",
+    "Mi sueño más bonito tiene tu nombre",
+    "Contigo, todo es más bonito",
+    "Eres mi casualidad más hermosa",
+    "Donde estás tú, ahí está mi hogar",
+    "Cada día te quiero un poquito más",
+    "Eres mi razón para sonreír"
+  ],
+  deseos: [
+    ["🌹","Amor","Que estés siempre rodeada de todo el cariño que mereces."],
+    ["✨","Sueños","Que cada meta que te propongas se haga realidad."],
+    ["🌸","Felicidad","Que tus días estén llenos de risas y paz en el corazón."],
+    ["🌟","Éxitos","Que brilles en todo lo que hagas, como siempre lo haces."],
+    ["🕊️","Salud","Que tu bienestar sea tan grande como tu corazón."],
+    ["🥂","Aventuras","Que este año nos regale muchos lugares y momentos inolvidables."]
+  ],
+  final: ["Mi Niña,","Si pudiera pedir un solo deseo hoy, sería seguir despertando cada día con la suerte de quererte.","Gracias por existir, por tu cariño y por hacerme tan feliz.","Feliz cumpleaños, mi vida. Eres y serás mi mejor regalo."]
+};
+/* ================================================== */
+const $=s=>document.querySelector(s), E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const esc=s=>String(s).replace(/[&<>]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[m]));
+
+/* Cuenta regresiva */
+function objetivo(){const n=new Date();let t=new Date(n.getFullYear(),CONFIG.mes-1,CONFIG.dia);if(n>=new Date(t.getTime()+864e5))t=new Date(n.getFullYear()+1,CONFIG.mes-1,CONFIG.dia);return t}
+function tick(){
+  const n=new Date(),t=objetivo(),h=n.getMonth()==CONFIG.mes-1&&n.getDate()==CONFIG.dia;
+  document.body.classList.toggle("hoy",h);
+  if(h){if(!window._c){window._c=1;confeti()}return}
+  const d=t-n,v=[Math.floor(d/864e5),Math.floor(d/36e5)%24,Math.floor(d/6e4)%60,Math.floor(d/1e3)%60],l=["días","horas","min","seg"];
+  $("#cuenta").innerHTML=v.map((x,i)=>`<div><b>${String(x).padStart(2,"0")}</b><small>${l[i]}</small></div>`).join("");
+}
+tick();setInterval(tick,1000);
+
+/* Corazones y partículas */
+const mv=matchMedia("(max-width:600px)").matches;
+for(let i=0;i<(mv?9:16);i++){const h=E("span","heart","♥");h.style.cssText=`color:${["#ff8fbd","#b79cff","#9fd3ff"][i%3]};left:${Math.random()*100}%;font-size:${12+Math.random()*26}px;animation-duration:${8+Math.random()*9}s;animation-delay:${-Math.random()*12}s`;$("#inicio").appendChild(h)}
+const cv=$("#fx"),cx=cv.getContext("2d");let P=[];
+function rs(){cv.width=cv.offsetWidth;cv.height=cv.offsetHeight}rs();addEventListener("resize",rs);
+for(let i=0;i<(mv?25:55);i++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*2+.5,s:Math.random()*.0004+.0001,p:Math.random()*6});
+let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
+(function loop(t){if(!vis)return requestAnimationFrame(loop);cx.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.y-=p.s;if(p.y<0)p.y=1;const a=.35+.35*Math.sin(t/700+p.p);cx.beginPath();cx.fillStyle=`rgba(255,95,162,${a})`;cx.shadowColor="#b79cff";cx.shadowBlur=10;cx.arc(p.x*cv.width,p.y*cv.height,p.r,0,7);cx.fill()});requestAnimationFrame(loop)})(0);
+
+/* Confeti de corazones */
+function confeti(){for(let i=0;i<40;i++){const h=E("span","heart",["♥","✦","❤"][i%3]);h.style.cssText=`position:fixed;z-index:40;left:${Math.random()*100}%;color:${["#ff5fa2","#b79cff","#9fd3ff","#d9a93f"][i%4]};font-size:${14+Math.random()*20}px;animation-duration:${3+Math.random()*3}s;animation-iteration-count:1;animation-delay:${Math.random()*1.5}s`;document.body.appendChild(h);setTimeout(()=>h.remove(),8000)}}
+
+/* Carrusel genérico */
+function carrusel(el,items,render,auto){
+  const tr=E("div","track");items.forEach((it,i)=>{const s=E("div","slide");s.appendChild(render(it,i));tr.appendChild(s)});
+  const p=E("button","arrow p","‹"),n=E("button","arrow n","›"),d=E("div","dots");p.setAttribute("aria-label","Anterior");n.setAttribute("aria-label","Siguiente");
+  el.append(tr,p,n);el.after(d);let k=0,x0=null,tm;
+  items.forEach((_,i)=>{const b=E("i");b.onclick=()=>go(i);d.appendChild(b)});
+  function go(i){k=(i+items.length)%items.length;tr.style.transform=`translateX(-${k*100}%)`;[...d.children].forEach((b,j)=>b.classList.toggle("a",j==k));rst()}
+  function rst(){clearTimeout(tm);if(auto)tm=setTimeout(()=>go(k+1),auto)}
+  p.onclick=()=>go(k-1);n.onclick=()=>go(k+1);
+  el.addEventListener("touchstart",e=>x0=e.touches[0].clientX,{passive:true});
+  el.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>45)go(k+(dx<0?1:-1));x0=null},{passive:true});
+  go(0);
+}
+
+/* Fotos: se cargan desde la carpeta (img1.jpg, img2.jpg, img3.jpg) */
+function foto(img){
+  const d=E("div","ph",`<span><b>📷</b>Coloca ${esc(img)} en la misma carpeta de este archivo</span>`);
+  const t=new Image();t.onload=()=>{d.style.backgroundImage=`url("${img}")`;d.classList.add("tiene")};t.src=img;
+  return d;
+}
+carrusel($("#c-fotos"),CONFIG.fotos,(f,i)=>{const w=E("figure","fig");w.style.margin="auto";w.append(foto(f.img),E("figcaption","cap",esc(f.texto)));return w},6000);
+
+/* 10 razones */
+carrusel($("#c-razones"),CONFIG.razones,(r,i)=>{const c=E("div","card",`<div class="inner"><div class="c f"><span class="n">${i+1}</span><span class="script" style="font-size:2rem">Razón número ${i+1}</span><small>Toca para descubrir ♥</small></div><div class="c b"><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p></div></div>`);c.tabIndex=0;c.setAttribute("role","button");c.setAttribute("aria-label","Carta "+(i+1)+": toca para voltearla");c.onclick=()=>c.classList.toggle("v");c.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();c.click()}};return c});
+
+/* Carta */
+$("#papel").innerHTML=CONFIG.carta.map((t,i)=>{const s=t.startsWith("__");return `<p style="transition-delay:${.5+i*.7}s"${s?' class="script"':""}>${esc(s?t.replace(/_/g,""):t)}</p>`}).join("")+`<p class="script" style="transition-delay:${.5+CONFIG.carta.length*.7}s">${esc(CONFIG.firma)} ♥</p>`;
+$("#abrir").onclick=function(){$("#papel").classList.add("abre");this.style.display="none";confeti()};
+
+/* Frases */
+carrusel($("#c-frases"),CONFIG.frases,f=>E("div","q",`<p>“${esc(f)}”</p>`),5500);
+
+/* Deseos */
+CONFIG.deseos.forEach(w=>$("#deseos-g").appendChild(E("div","w rev",`<div class="e">${w[0]}</div><h3>${esc(w[1])}</h3><p>${esc(w[2])}</p>`)));
+
+/* Sobre */
+const env=$("#env");function abreSobre(){if(env.classList.contains("o"))return;env.classList.add("o");confeti()}
+$("#nota").innerHTML=`<span class="script">${esc(CONFIG.final[0])}</span><br>${CONFIG.final.slice(1).map(esc).join("<br>")}`;
+env.onclick=abreSobre;env.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();abreSobre()}};
+
+/* Aparición al desplazarse */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("v");io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll(".rev").forEach(e=>io.observe(e));
+
+$("#entrar").onclick=()=>{
+  confeti();
+  $("#fotos").scrollIntoView({behavior:"smooth"});
+};
+</script>
+</body>
+</html>
