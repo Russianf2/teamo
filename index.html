@@ -26,12 +26,10 @@ button{font-family:inherit}
 .hero{position:relative;z-index:2;padding:1rem}
 .hero .script{font-size:clamp(3.4rem,14vw,7.5rem);line-height:1.1;filter:drop-shadow(0 4px 16px #ff5fa244)}
 .hero p.l{font-size:clamp(1.2rem,4vw,1.7rem);font-style:italic;color:var(--tinta2);max-width:32ch;margin:0 auto 1rem}
-#cuenta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;max-width:380px;margin:1.4rem auto 2rem}
-#cuenta div{padding:.6rem .2rem;border-radius:18px;background:#ffffffcc;box-shadow:0 8px 24px #b79cff33,inset 0 0 0 1px #fff;border:1px solid var(--lila2)}
-#cuenta b{display:block;font-family:"Playfair Display",serif;font-size:1.8rem;color:var(--rosa);font-weight:500}
-#cuenta small{font-size:.95rem;color:var(--tinta2)}
-#hoy{display:none;font-size:1.6rem;margin:1.2rem 0 2rem;color:var(--rosa)}
-.hoy #cuenta{display:none}.hoy #hoy{display:block}
+.fecha{display:flex;align-items:center;justify-content:center;gap:.8rem;margin:1.2rem auto 2rem;padding:.4rem 1.2rem;max-width:100%;border-radius:60px;background:#ffffffb3;box-shadow:0 8px 30px #b79cff44,inset 0 0 0 1px var(--lila2)}
+.fd{font-size:clamp(2.3rem,9vw,3.6rem);line-height:1.2;filter:drop-shadow(0 3px 10px #b79cff55)}
+.fl{color:var(--oro);font-size:1.1rem;text-shadow:0 0 10px #f6dc9a;animation:brillo2 3s ease-in-out infinite}
+@keyframes brillo2{50%{opacity:.45;transform:scale(.8)}}
 .heart{position:absolute;bottom:-40px;opacity:0;animation:sube linear infinite;z-index:1;pointer-events:none}
 @keyframes sube{10%{opacity:.75}100%{transform:translateY(-110vh) rotate(25deg);opacity:0}}
 .car{position:relative;overflow:hidden;border-radius:26px;touch-action:pan-y}
@@ -102,6 +100,18 @@ body{font-size:1.15rem}
 }
 #c-razones .slide{padding:1rem 30px 1.2rem}
 @media (min-width:700px){.slide{padding:1rem}#c-razones .slide{padding:1rem 56px 1.2rem}}
+.regalo{position:relative;max-width:520px;margin:auto;padding:2.2rem 1.3rem 2.4rem;border-radius:30px;background:linear-gradient(160deg,#fff,#ffeaf3 55%,#efe6ff);border:1px solid var(--rosa2);box-shadow:0 18px 50px #b79cff44,0 0 40px #ffc2dc55}
+.regalo .ico{font-size:2.8rem;animation:flota 3s ease-in-out infinite;filter:drop-shadow(0 6px 10px #ff5fa255)}
+@keyframes flota{50%{transform:translateY(-8px) rotate(-4deg)}}
+.regalo .msg{font-size:1.35rem;line-height:1.4;margin:.6rem auto 0;max-width:30ch}
+.regalo .fr{font-size:clamp(2.2rem,9vw,3.2rem);line-height:1.2;margin:.6rem 0 1.4rem}
+.player{max-height:0;overflow:hidden;opacity:0;transform:scale(.92) translateY(14px);transition:max-height 1.2s ease,opacity 1s .2s,transform 1s .2s;position:relative}
+.regalo.abierto .player{max-height:260px;opacity:1;transform:none;margin-top:.4rem;overflow:visible}
+.regalo.abierto #desc{display:none}
+.pin{position:relative;padding:12px;border-radius:24px;background:#fff;box-shadow:0 12px 36px #b79cff55,0 0 0 2px #ffc2dc;min-height:176px}
+.pin iframe{display:block;width:100%;max-width:100%;border:0;border-radius:14px}
+.hc{position:absolute;pointer-events:none;opacity:0;animation:hcs 5s ease-in-out infinite;z-index:2}
+@keyframes hcs{0%{opacity:0;transform:translateY(10px) scale(.6)}40%{opacity:.9}100%{opacity:0;transform:translateY(-34px) scale(1.1) rotate(12deg)}}
 footer{padding:3rem 1rem 5rem;color:var(--tinta2);font-style:italic;text-align:center}
 .rev{opacity:0;transform:translateY(24px);transition:1s}
 .rev.v{opacity:1;transform:none}
@@ -116,8 +126,7 @@ footer{padding:3rem 1rem 5rem;color:var(--tinta2);font-style:italic;text-align:c
     <p class="l">Hoy celebramos a alguien increíblemente especial...</p>
     <h1 class="script">¡Feliz cumpleaños, María!</h1>
     <div class="orn">♥ ♥ ♥</div>
-    <div id="cuenta" aria-live="polite"></div>
-    <p id="hoy">✨ ¡Hoy es tu día, mi vida! Que cada instante sea tan hermoso como tú. ✨</p>
+    <div class="fecha"><span class="fl">✦</span><span class="script fd">4 de diciembre</span><span class="fl">✦</span></div>
     <button class="btn" id="entrar">Descubre tu sorpresa</button>
   </div>
 </section>
@@ -128,12 +137,20 @@ footer{padding:3rem 1rem 5rem;color:var(--tinta2);font-style:italic;text-align:c
 <section id="frases"><h2>Palabras para ti</h2><p class="sub">Lo que mi corazón te susurra</p><div class="car" id="c-frases"></div></section>
 <section id="deseos"><h2>Mis deseos para ti</h2><p class="sub">Para tu nuevo año de vida</p><div class="grid" id="deseos-g"></div></section>
 <section id="sorpresa"><h2>Una última sorpresa</h2><p class="sub">Toca el sobre para abrirlo</p><div class="env" id="env" role="button" tabindex="0" aria-label="Abrir el sobre"><div class="tapa"></div><div class="sello">💌</div><div class="nota" id="nota"></div><div class="cuerpo"></div></div></section>
+<section id="cancion">
+  <div class="regalo">
+    <div class="ico" aria-hidden="true">🎁</div>
+    <p class="msg">Te dedico esta canción, pero antes de que la escuches...</p>
+    <p class="script fr">Je suis tombé amoureux</p>
+    <button class="btn" id="desc">Descubre tu sorpresa ♥</button>
+    <div class="player" id="player" aria-hidden="true"><div class="pin" id="pin"></div></div>
+  </div>
+</section>
 <footer><div class="script" style="font-size:2.4rem">Te amo, Mi Niña</div>Hecho con todo mi amor, solo para ti.</footer>
 
 <script>
 /* ============ EDITA AQUÍ TU CONTENIDO ============ */
 const CONFIG = {
-  mes: 12, dia: 4,               // 4 de diciembre
   nombre: "Mi Niña",
   // FOTOS (exactamente 3, formato vertical 3:4): se cargan desde la misma carpeta de este archivo con los nombres img1.jpg, img2.jpg e img3.jpg
   fotos: [
@@ -142,6 +159,8 @@ const CONFIG = {
     {img:"img3.jpg", texto:"Mi lugar favorito es a tu lado"}
   ],
 
+  // CANCIÓN: pega aquí tu enlace de inserción (embed) de Spotify
+  spotify: "https://open.spotify.com/embed/track/172YRaBrecw8yp15qJhnzd?utm_source=generator&si=41401bb8e463417b",
   razones: [
     ["Tu sonrisa","Es capaz de cambiarme el día entero con solo aparecer."],
     ["Tus ojos","En ellos encuentro calma, ternura y un universo que quiero explorar siempre."],
@@ -186,17 +205,6 @@ const CONFIG = {
 /* ================================================== */
 const $=s=>document.querySelector(s), E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
 const esc=s=>String(s).replace(/[&<>]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[m]));
-
-/* Cuenta regresiva */
-function objetivo(){const n=new Date();let t=new Date(n.getFullYear(),CONFIG.mes-1,CONFIG.dia);if(n>=new Date(t.getTime()+864e5))t=new Date(n.getFullYear()+1,CONFIG.mes-1,CONFIG.dia);return t}
-function tick(){
-  const n=new Date(),t=objetivo(),h=n.getMonth()==CONFIG.mes-1&&n.getDate()==CONFIG.dia;
-  document.body.classList.toggle("hoy",h);
-  if(h){if(!window._c){window._c=1;confeti()}return}
-  const d=t-n,v=[Math.floor(d/864e5),Math.floor(d/36e5)%24,Math.floor(d/6e4)%60,Math.floor(d/1e3)%60],l=["días","horas","min","seg"];
-  $("#cuenta").innerHTML=v.map((x,i)=>`<div><b>${String(x).padStart(2,"0")}</b><small>${l[i]}</small></div>`).join("");
-}
-tick();setInterval(tick,1000);
 
 /* Corazones y partículas */
 const mv=matchMedia("(max-width:600px)").matches;
@@ -249,6 +257,19 @@ CONFIG.deseos.forEach(w=>$("#deseos-g").appendChild(E("div","w rev",`<div class=
 const env=$("#env");function abreSobre(){if(env.classList.contains("o"))return;env.classList.add("o");confeti()}
 $("#nota").innerHTML=`<span class="script">${esc(CONFIG.final[0])}</span><br>${CONFIG.final.slice(1).map(esc).join("<br>")}`;
 env.onclick=abreSobre;env.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();abreSobre()}};
+
+
+/* Sorpresa musical (el reproductor no existe hasta pulsar el botón; sin reproducción automática) */
+$("#desc").onclick=function(){
+  const r=$(".regalo"),pin=$("#pin");
+  const f=document.createElement("iframe");
+  f.setAttribute("data-testid","embed-iframe");f.style.borderRadius="12px";f.src=CONFIG.spotify;f.width="100%";f.height="152";f.frameBorder="0";f.setAttribute("allowfullscreen","");
+  f.allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";f.loading="lazy";f.title="Reproductor de Spotify";
+  pin.appendChild(f);
+  ["10%,-14px","88%,-10px","2%,60%","94%,55%","30%,-22px","70%,calc(100% - 6px)"].forEach((p,i)=>{const h=E("span","hc",i%2?"♥":"❤");const [x,y]=p.split(",");h.style.cssText=`left:${x};top:${y};color:${["#ff5fa2","#b79cff","#ff8fbd"][i%3]};font-size:${16+i%3*6}px;animation-delay:${i*.7}s`;$("#player").appendChild(h)});
+  $("#player").setAttribute("aria-hidden","false");
+  r.classList.add("abierto");confeti();
+};
 
 /* Aparición al desplazarse */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("v");io.unobserve(e.target)}}),{threshold:.15});
